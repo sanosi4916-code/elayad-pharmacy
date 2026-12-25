@@ -9,32 +9,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Cairo', sans-serif; }
-    .marquee-container {
+
+    /* شريط متحرك مستمر بدون فراغ بين النهاية والبداية */
+    .marquee-wrapper {
       overflow: hidden;
-      white-space: nowrap;
-      position: relative;
+      display: flex;
+      user-select: none;
     }
-    .marquee-text {
-      display: inline-block;
-      padding-right: 100%;
-      animation: marquee-rtl 34s linear infinite;
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      min-width: 100%;
+      align-items: center;
+      gap: 3rem;
+      animation: scroll-rtl 26s linear infinite;
     }
-    html[dir="ltr"] .marquee-text {
-      padding-right: 0;
-      padding-left: 100%;
-      animation: marquee-ltr 34s linear infinite;
+    html[dir="ltr"] .marquee-track {
+      animation: scroll-ltr 26s linear infinite;
     }
-    @keyframes marquee-rtl {
-      0% { transform: translateX(-100%); }
+    @keyframes scroll-rtl {
+      0% { transform: translateX(0); }
       100% { transform: translateX(100%); }
     }
-    @keyframes marquee-ltr {
-      0% { transform: translateX(100%); }
+    @keyframes scroll-ltr {
+      0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
-    .marquee-container:hover .marquee-text {
+    .marquee-wrapper:hover .marquee-track {
       animation-play-state: paused;
     }
+
     @media print {
       .no-print { display: none !important; }
       #printArea { display: block !important; position: static !important; width: 100% !important; box-shadow: none !important; }
@@ -72,7 +76,7 @@
       <div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto py-2 text-sm font-semibold">
         <button data-tab="dashboard" id="navDashboard" class="tab-btn px-4 py-2 rounded-lg bg-white text-blue-900">لوحة التحكم</button>
         <button data-tab="pos" id="navPos" class="tab-btn px-4 py-2 rounded-lg text-blue-50 hover:bg-blue-800">نقطة البيع (POS)</button>
-        <button data-tab="inventory" id="navInventory" class="tab-btn px-4 py-2 rounded-lg text-blue-50 hover:bg-blue-800">إدارة الأدوية</button>
+        <button data-tab="inventory" id="navInventory" class="tab-btn px-4 py-2 rounded-lg text-blue-50 hover:bg-blue-800">إدارة الأصناف والمخزون</button>
         <button data-tab="sales" id="navSales" class="tab-btn px-4 py-2 rounded-lg text-blue-50 hover:bg-blue-800">سجل المبيعات</button>
         <button data-tab="restore" id="navRestore" class="tab-btn px-4 py-2 rounded-lg text-blue-50 hover:bg-blue-800">استرجاع ونسخ احتياطي</button>
       </div>
@@ -81,11 +85,14 @@
 
   <main class="max-w-7xl mx-auto px-4 py-5 no-print space-y-5">
 
-    <!-- شريط متحرك واحد يجمع البسملة والآية فوق لوحة التحكم -->
-    <div class="marquee-container bg-gradient-to-l from-sky-100 via-blue-50 to-sky-100 border border-sky-200 text-blue-950 rounded-xl py-2.5 shadow-sm">
-      <span class="marquee-text font-bold text-sm sm:text-base">
-        بسم الله الرحمن الرحيم &nbsp;&nbsp;—&nbsp;&nbsp; قال تعالى: ﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ﴾ [النمل: 19]
-      </span>
+    <!-- شريط متحرك مستمر يبدأ فوراً عند الانتهاء -->
+    <div class="marquee-wrapper bg-gradient-to-l from-sky-100 via-blue-50 to-sky-100 border border-sky-200 text-blue-950 rounded-xl py-2.5 shadow-sm">
+      <div class="marquee-track font-bold text-sm sm:text-base whitespace-nowrap px-6">
+        <span>بسم الله الرحمن الرحيم &nbsp;&nbsp;—&nbsp;&nbsp; قال تعالى: ﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ﴾ [النمل: 19]</span>
+      </div>
+      <div class="marquee-track font-bold text-sm sm:text-base whitespace-nowrap px-6" aria-hidden="true">
+        <span>بسم الله الرحمن الرحيم &nbsp;&nbsp;—&nbsp;&nbsp; قال تعالى: ﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ﴾ [النمل: 19]</span>
+      </div>
     </div>
 
     <!-- 1) لوحة التحكم -->
@@ -112,11 +119,11 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
           <h2 id="lblLowStockTitle" class="font-bold text-slate-800 mb-3">نواقص المخزون</h2>
-          <div id="lowStockList" class="space-y-2 text-sm text-slate-600">لا توجد نواقص حالياً.</div>
+          <div id="lowStockList" class="space-y-2 text-sm text-slate-600 max-h-64 overflow-y-auto">لا توجد نواقص حالياً.</div>
         </div>
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-          <h2 id="lblExpiringTitle" class="font-bold text-slate-800 mb-3">أدوية قريبة الانتهاء (خلال 30 يوماً) أو منتهية</h2>
-          <div id="expiringList" class="space-y-2 text-sm text-slate-600">لا توجد تنبيهات صلاحية حالياً.</div>
+          <h2 id="lblExpiringTitle" class="font-bold text-slate-800 mb-3">أصناف قريبة الانتهاء (خلال 30 يوماً) أو منتهية</h2>
+          <div id="expiringList" class="space-y-2 text-sm text-slate-600 max-h-64 overflow-y-auto">لا توجد تنبيهات صلاحية حالياً.</div>
         </div>
       </div>
     </section>
@@ -125,10 +132,13 @@
     <section id="tab-pos" class="tab-section hidden">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-          <div class="flex flex-wrap gap-3 mb-4">
-            <input id="posSearch" type="text" placeholder="ابحث باسم الدواء أو الباركود..."
+          <div class="flex flex-wrap gap-3 mb-3">
+            <input id="posSearch" type="text" placeholder="ابحث باسم الصنف أو الباركود..."
               class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
+          <!-- فلاتر الأقسام في نقطة البيع -->
+          <div id="posDeptFilters" class="flex flex-wrap gap-1.5 mb-4 text-xs font-bold"></div>
+
           <div id="posProducts" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto pr-1"></div>
         </div>
 
@@ -188,22 +198,27 @@
       </div>
     </section>
 
-    <!-- 3) إدارة الأدوية -->
+    <!-- 3) إدارة الأصناف والمخزون -->
     <section id="tab-inventory" class="tab-section hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
-        <input id="invSearch" type="text" placeholder="ابحث بالاسم أو الباركود أو التصنيف..."
-          class="flex-1 min-w-[240px] px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        <button onclick="openMedicineModal()" id="btnAddMed" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">
-          + إضافة دواء جديد
-        </button>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input id="invSearch" type="text" placeholder="ابحث بالاسم أو الباركود أو التصنيف..."
+            class="flex-1 min-w-[240px] px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button onclick="openMedicineModal()" id="btnAddMed" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">
+            + إضافة صنف جديد
+          </button>
+        </div>
+        <!-- فلاتر الأقسام في المخزون -->
+        <div id="invDeptFilters" class="flex flex-wrap gap-1.5 text-xs font-bold"></div>
       </div>
 
       <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-x-auto">
         <table class="w-full text-sm text-right" id="invTableTag">
           <thead class="bg-blue-50 text-blue-900">
             <tr>
-              <th class="p-3" id="thMed">الدواء</th>
+              <th class="p-3" id="thMed">الصنف</th>
               <th class="p-3" id="thBarcode">الباركود</th>
+              <th class="p-3" id="thDept">القسم</th>
               <th class="p-3" id="thCat">التصنيف</th>
               <th class="p-3" id="thCost">التكلفة</th>
               <th class="p-3" id="thPrice">البيع</th>
@@ -242,7 +257,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
           <h2 id="lblBackupTitle" class="text-lg font-extrabold text-blue-900">حفظ نسخة احتياطية</h2>
-          <p id="lblBackupDesc" class="text-sm text-slate-600">قم بتنزيل ملف يحتوي على جميع الأدوية والمبيعات لحفظه على جهازك.</p>
+          <p id="lblBackupDesc" class="text-sm text-slate-600">قم بتنزيل ملف يحتوي على جميع الأصناف والمبيعات لحفظه على جهازك.</p>
           <button onclick="downloadBackup()" id="btnDownloadBackup" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold">
             تحميل نسخة احتياطية (JSON)
           </button>
@@ -250,12 +265,12 @@
 
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
           <h2 id="lblRestoreTitle" class="text-lg font-extrabold text-blue-900">استرجاع البيانات</h2>
-          <p id="lblRestoreDesc" class="text-sm text-slate-600">اختر ملف النسخة الاحتياطية (JSON) لاستعادة جميع بيانات الأدوية والمبيعات.</p>
+          <p id="lblRestoreDesc" class="text-sm text-slate-600">اختر ملف النسخة الاحتياطية (JSON) لاستعادة جميع بيانات الأصناف والمبيعات.</p>
           <input type="file" id="restoreFileInput" accept=".json" onchange="restoreBackup(event)"
             class="block w-full text-sm text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-blue-50 file:text-blue-800 file:font-bold hover:file:bg-blue-100" />
           <div class="pt-3 border-t border-slate-100">
             <button onclick="resetToDefaultData()" id="btnResetDefault" class="px-4 py-2 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 text-sm font-bold border border-amber-200">
-              استعادة البيانات الافتراضية
+              استعادة الأصناف الافتراضية (30 صنفاً)
             </button>
           </div>
         </div>
@@ -264,18 +279,18 @@
 
   </main>
 
-  <!-- نافذة إضافة/تعديل دواء -->
+  <!-- نافذة إضافة/تعديل صنف -->
   <div id="medicineModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50 no-print">
     <div class="bg-white rounded-2xl w-full max-w-lg p-6 shadow-xl">
-      <h3 id="medicineModalTitle" class="text-lg font-extrabold mb-4 text-blue-900">إضافة دواء جديد</h3>
+      <h3 id="medicineModalTitle" class="text-lg font-extrabold mb-4 text-blue-900">إضافة صنف جديد</h3>
       <form id="medicineForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
         <input type="hidden" id="medId" />
         <div>
-          <label class="block text-slate-600 mb-1">اسم الدواء (عربي) *</label>
+          <label class="block text-slate-600 mb-1">اسم الصنف (عربي) *</label>
           <input id="medNameAr" required class="w-full px-3 py-2 rounded-xl border border-slate-200" />
         </div>
         <div>
-          <label class="block text-slate-600 mb-1">Medicine Name (EN) *</label>
+          <label class="block text-slate-600 mb-1">Item Name (EN) *</label>
           <input id="medNameEn" required class="w-full px-3 py-2 rounded-xl border border-slate-200" dir="ltr" />
         </div>
         <div>
@@ -283,11 +298,27 @@
           <input id="medBarcode" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
         </div>
         <div>
-          <label class="block text-slate-600 mb-1">التصنيف</label>
+          <label class="block text-slate-600 mb-1">القسم</label>
+          <select id="medDepartment" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+            <option value="medicines">الأدوية / Medicines</option>
+            <option value="cosmetics">أدوات تجميل / Cosmetics</option>
+            <option value="baby_milk">حليب أطفال / Baby Milk</option>
+            <option value="diapers">حفاضات / Diapers</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-slate-600 mb-1">التصنيف الفرعي</label>
           <select id="medCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200">
             <option value="analgesics">مسكنات / Analgesics</option>
             <option value="antibiotics">مضادات حيوية / Antibiotics</option>
             <option value="vitamins">فيتامينات / Vitamins</option>
+            <option value="chronic">أمراض مزمنة / Chronic Care</option>
+            <option value="gastro">جهاز هضمي / Gastrointestinal</option>
+            <option value="respiratory">جهاز تنفسي / Respiratory</option>
+            <option value="skincare">عناية بالبشرة / Skincare</option>
+            <option value="haircare">عناية بالشعر / Haircare</option>
+            <option value="infant_formula">حليب رضع / Infant Formula</option>
+            <option value="baby_diapers">حفاضات أطفال / Baby Diapers</option>
             <option value="general">عام / General</option>
           </select>
         </div>
@@ -319,7 +350,7 @@
     </div>
   </div>
 
-  <!-- نافذة استرجاع الفاتورة / الأدوية -->
+  <!-- نافذة استرجاع الفاتورة / الأصناف -->
   <div id="returnModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50 no-print">
     <div class="bg-white rounded-2xl w-full max-w-xl p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -352,21 +383,38 @@
 
   <script>
     const STORAGE_KEYS = {
-      medicines: 'elayad_medicines_v2',
-      sales: 'elayad_sales_v2',
+      medicines: 'elayad_medicines_v3',
+      sales: 'elayad_sales_v3',
       lang: 'elayad_lang'
     };
 
     let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'ar';
+    let posDeptFilter = 'all';
+    let invDeptFilter = 'all';
     let medicines = [];
     let sales = [];
     let cart = [];
     let activeReturnSaleId = null;
 
+    const departmentsMap = {
+      all: { ar: 'الكل', en: 'All' },
+      medicines: { ar: 'الأدوية', en: 'Medicines' },
+      cosmetics: { ar: 'أدوات تجميل', en: 'Cosmetics' },
+      baby_milk: { ar: 'حليب أطفال', en: 'Baby Milk' },
+      diapers: { ar: 'حفاضات', en: 'Diapers' }
+    };
+
     const categoriesMap = {
       analgesics: { ar: 'مسكنات', en: 'Analgesics' },
       antibiotics: { ar: 'مضادات حيوية', en: 'Antibiotics' },
       vitamins: { ar: 'فيتامينات', en: 'Vitamins' },
+      chronic: { ar: 'أمراض مزمنة', en: 'Chronic Care' },
+      gastro: { ar: 'جهاز هضمي', en: 'Gastrointestinal' },
+      respiratory: { ar: 'جهاز تنفسي', en: 'Respiratory' },
+      skincare: { ar: 'عناية بالبشرة', en: 'Skincare' },
+      haircare: { ar: 'عناية بالشعر', en: 'Haircare' },
+      infant_formula: { ar: 'حليب رضع', en: 'Infant Formula' },
+      baby_diapers: { ar: 'حفاضات أطفال', en: 'Baby Diapers' },
       general: { ar: 'عام', en: 'General' }
     };
 
@@ -376,7 +424,7 @@
         subtitle: 'نظام إدارة المخزون والمبيعات ونقطة البيع',
         navDashboard: 'لوحة التحكم',
         navPos: 'نقطة البيع (POS)',
-        navInventory: 'إدارة الأدوية',
+        navInventory: 'إدارة الأصناف والمخزون',
         navSales: 'سجل المبيعات',
         navRestore: 'استرجاع ونسخ احتياطي',
         totalSales: 'إجمالي المبيعات',
@@ -384,7 +432,7 @@
         medCount: 'عدد الأصناف',
         alerts: 'تنبيهات المخزون / الصلاحية',
         lowStockTitle: 'نواقص المخزون',
-        expiringTitle: 'أدوية قريبة الانتهاء (خلال 30 يوماً) أو منتهية',
+        expiringTitle: 'أصناف قريبة الانتهاء (خلال 30 يوماً) أو منتهية',
         cartTitle: 'سلة الفاتورة',
         prescription: 'وصفة طبية معتمدة (مطلوبة للمضادات الحيوية)',
         manualDosage: 'الجرعة (كتابة يدوية):',
@@ -395,13 +443,13 @@
         total: 'الإجمالي:',
         clearCart: 'تفريغ',
         completeSale: 'إتمام البيع وطباعة الفاتورة',
-        addMed: '+ إضافة دواء جديد',
+        addMed: '+ إضافة صنف جديد',
         backupTitle: 'حفظ نسخة احتياطية',
-        backupDesc: 'قم بتنزيل ملف يحتوي على جميع الأدوية والمبيعات لحفظه على جهازك.',
+        backupDesc: 'قم بتنزيل ملف يحتوي على جميع الأصناف والمبيعات لحفظه على جهازك.',
         downloadBackup: 'تحميل نسخة احتياطية (JSON)',
         restoreTitle: 'استرجاع البيانات',
-        restoreDesc: 'اختر ملف النسخة الاحتياطية (JSON) لاستعادة جميع بيانات الأدوية والمبيعات.',
-        resetDefault: 'استعادة البيانات الافتراضية',
+        restoreDesc: 'اختر ملف النسخة الاحتياطية (JSON) لاستعادة جميع بيانات الأصناف والمبيعات.',
+        resetDefault: 'استعادة الأصناف الافتراضية (30 صنفاً)',
         rxBadge: 'وصفة طبية مطلوبة',
         rxAlert: 'لا يمكن صرف المضادات الحيوية إلا بوصفة طبية معتمدة. يرجى تفعيل خيار "وصفة طبية معتمدة" أولاً.',
         dosageAlert: 'يرجى كتابة الجرعة يدوياً عند وجود وصفة طبية.',
@@ -420,7 +468,7 @@
         subtitle: 'Inventory, Sales & POS Management System',
         navDashboard: 'Dashboard',
         navPos: 'Point of Sale (POS)',
-        navInventory: 'Medicines',
+        navInventory: 'Items & Inventory',
         navSales: 'Sales History',
         navRestore: 'Backup & Restore',
         totalSales: 'Total Sales',
@@ -439,13 +487,13 @@
         total: 'Total:',
         clearCart: 'Clear',
         completeSale: 'Complete Sale & Print',
-        addMed: '+ Add Medicine',
+        addMed: '+ Add New Item',
         backupTitle: 'Save Backup',
-        backupDesc: 'Download a JSON file containing all medicines and sales to your device.',
+        backupDesc: 'Download a JSON file containing all items and sales to your device.',
         downloadBackup: 'Download Backup (JSON)',
         restoreTitle: 'Restore Data',
-        restoreDesc: 'Select a backup JSON file to restore all medicines and sales data.',
-        resetDefault: 'Restore Default Data',
+        restoreDesc: 'Select a backup JSON file to restore all items and sales data.',
+        resetDefault: 'Restore Default Catalog (30 Items)',
         rxBadge: 'Rx Required',
         rxAlert: 'Antibiotics cannot be dispensed without an approved prescription. Please check "Approved Prescription" first.',
         dosageAlert: 'Please enter the dosage manually when a prescription is selected.',
@@ -461,14 +509,54 @@
       }
     };
 
+    // 30 صنفاً متنوعاً: أدوية (مسكنات، مضادات، فيتامينات، أمراض مزمنة، هضمي، تنفسي) + تجميل + حليب أطفال + حفاضات
     const sampleMedicines = [
-      { id: crypto.randomUUID(), name_ar: 'بنادول إكسترا 500 ملغ', name_en: 'Panadol Extra 500mg', barcode: '6281001001', category: 'analgesics', cost_price: 8, sale_price: 12.5, quantity: 40, min_stock: 10, expiry_date: '2027-08-15' },
-      { id: crypto.randomUUID(), name_ar: 'أموكسيسيلين 500 ملغ', name_en: 'Amoxicillin 500mg', barcode: '6281001002', category: 'antibiotics', cost_price: 18, sale_price: 26, quantity: 6, min_stock: 10, expiry_date: '2027-01-10' },
-      { id: crypto.randomUUID(), name_ar: 'فيتامين سي فوار', name_en: 'Vitamin C Effervescent', barcode: '6281001003', category: 'vitamins', cost_price: 15, sale_price: 24, quantity: 22, min_stock: 8, expiry_date: '2026-12-30' }
+      // الأدوية (18 صنفاً)
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'بنادول إكسترا 500 ملغ', name_en: 'Panadol Extra 500mg', barcode: '6281001001', category: 'analgesics', cost_price: 8, sale_price: 12.5, quantity: 45, min_stock: 10, expiry_date: '2027-08-15' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'بروفين 400 ملغ أقراص', name_en: 'Brufen 400mg Tablets', barcode: '6281001002', category: 'analgesics', cost_price: 10, sale_price: 16, quantity: 32, min_stock: 10, expiry_date: '2027-09-20' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'فولتارين 50 ملغ أقراص', name_en: 'Voltaren 50mg Tablets', barcode: '6281001003', category: 'analgesics', cost_price: 14, sale_price: 21, quantity: 25, min_stock: 8, expiry_date: '2027-05-11' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'أموكسيسيلين 500 ملغ كبسول', name_en: 'Amoxicillin 500mg Capsules', barcode: '6281001004', category: 'antibiotics', cost_price: 18, sale_price: 26, quantity: 6, min_stock: 10, expiry_date: '2027-01-10' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'أوغمنتين 1 جم أقراص', name_en: 'Augmentin 1g Tablets', barcode: '6281001005', category: 'antibiotics', cost_price: 42, sale_price: 58, quantity: 18, min_stock: 8, expiry_date: '2027-06-30' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'زيثروماكس 500 ملغ (أزيثرومايسين)', name_en: 'Zithromax 500mg (Azithromycin)', barcode: '6281001006', category: 'antibiotics', cost_price: 35, sale_price: 49, quantity: 14, min_stock: 6, expiry_date: '2027-04-18' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'سيفدينير 300 ملغ كبسول', name_en: 'Cefdinir 300mg Capsules', barcode: '6281001007', category: 'antibiotics', cost_price: 48, sale_price: 65, quantity: 12, min_stock: 5, expiry_date: '2027-07-01' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'فيتامين سي 1000 ملغ فوار', name_en: 'Vitamin C 1000mg Effervescent', barcode: '6281001008', category: 'vitamins', cost_price: 15, sale_price: 24, quantity: 22, min_stock: 8, expiry_date: '2026-12-30' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'فيتامين د3 50000 وحدة', name_en: 'Vitamin D3 50,000 IU', barcode: '6281001009', category: 'vitamins', cost_price: 25, sale_price: 38, quantity: 30, min_stock: 10, expiry_date: '2028-02-15' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'سنتروم ملتي فيتامين', name_en: 'Centrum Multivitamin', barcode: '6281001010', category: 'vitamins', cost_price: 55, sale_price: 78, quantity: 19, min_stock: 8, expiry_date: '2027-11-10' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'نكسيم 40 ملغ (إيزوميبرازول)', name_en: 'Nexium 40mg (Esomeprazole)', barcode: '6281001011', category: 'gastro', cost_price: 52, sale_price: 72, quantity: 24, min_stock: 8, expiry_date: '2027-10-05' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'جافيسكون شراب للحموضة', name_en: 'Gaviscon Advance Suspension', barcode: '6281001012', category: 'gastro', cost_price: 22, sale_price: 32, quantity: 16, min_stock: 6, expiry_date: '2027-03-25' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'بسكوبان 10 ملغ للمغص', name_en: 'Buscopan 10mg Tablets', barcode: '6281001013', category: 'gastro', cost_price: 12, sale_price: 18.5, quantity: 28, min_stock: 10, expiry_date: '2027-09-12' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'فنتولين بخاخ للربو', name_en: 'Ventolin Inhaler 100mcg', barcode: '6281001014', category: 'respiratory', cost_price: 16, sale_price: 24, quantity: 15, min_stock: 6, expiry_date: '2027-06-14' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'كلاريتين 10 ملغ للحساسية', name_en: 'Claritine 10mg (Loratadine)', barcode: '6281001015', category: 'respiratory', cost_price: 19, sale_price: 28, quantity: 35, min_stock: 10, expiry_date: '2027-12-01' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'أوتريفين بخاخ للأنف', name_en: 'Otrivin Nasal Spray 0.1%', barcode: '6281001016', category: 'respiratory', cost_price: 11, sale_price: 17, quantity: 7, min_stock: 10, expiry_date: '2027-04-09' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'جلوكوفاج 500 ملغ (ميتفورمين)', name_en: 'Glucophage 500mg (Metformin)', barcode: '6281001017', category: 'chronic', cost_price: 14, sale_price: 21, quantity: 40, min_stock: 12, expiry_date: '2028-01-20' },
+      { id: crypto.randomUUID(), department: 'medicines', name_ar: 'كونكور 5 ملغ للضغط', name_en: 'Concor 5mg (Bisoprolol)', barcode: '6281001018', category: 'chronic', cost_price: 28, sale_price: 39, quantity: 26, min_stock: 10, expiry_date: '2027-11-30' },
+
+      // أدوات تجميل وعناية (5 أصناف)
+      { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'لاروش بوزيه واقي شمس SPF50', name_en: 'La Roche-Posay Anthelios SPF50', barcode: '6282002001', category: 'skincare', cost_price: 85, sale_price: 118, quantity: 14, min_stock: 5, expiry_date: '2027-09-01' },
+      { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'سيرافي غسول مرطب للبشرة', name_en: 'CeraVe Hydrating Cleanser 236ml', barcode: '6282002002', category: 'skincare', cost_price: 52, sale_price: 74, quantity: 20, min_stock: 6, expiry_date: '2028-03-15' },
+      { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'بيوديرما ماء ميسيلار مزيل مكياج', name_en: 'Bioderma Sensibio H2O 250ml', barcode: '6282002003', category: 'skincare', cost_price: 58, sale_price: 82, quantity: 17, min_stock: 6, expiry_date: '2027-10-22' },
+      { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'فيشي شامبو مقوي للشعر', name_en: 'Vichy Dercos Energizing Shampoo', barcode: '6282002004', category: 'haircare', cost_price: 68, sale_price: 95, quantity: 11, min_stock: 5, expiry_date: '2027-08-19' },
+      { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'يوسيرين كريم ترطيب لليدين', name_en: 'Eucerin Advanced Repair Hand Cream', barcode: '6282002005', category: 'skincare', cost_price: 34, sale_price: 48, quantity: 22, min_stock: 8, expiry_date: '2027-12-12' },
+
+      // حليب أطفال (4 أصناف)
+      { id: crypto.randomUUID(), department: 'baby_milk', name_ar: 'حليب نان أوبتي برو 1 (400 جم)', name_en: 'NAN Optipro 1 Infant Formula 400g', barcode: '6283003001', category: 'infant_formula', cost_price: 36, sale_price: 46, quantity: 24, min_stock: 8, expiry_date: '2027-07-14' },
+      { id: crypto.randomUUID(), department: 'baby_milk', name_ar: 'حليب سيميلاك جولد 2 (800 جم)', name_en: 'Similac Gold 2 Follow-On Milk 800g', barcode: '6283003002', category: 'infant_formula', cost_price: 72, sale_price: 89, quantity: 16, min_stock: 6, expiry_date: '2027-06-25' },
+      { id: crypto.randomUUID(), department: 'baby_milk', name_ar: 'حليب أبتاميل أدفانس 1 (400 جم)', name_en: 'Aptamil Advance 1 Formula 400g', barcode: '6283003003', category: 'infant_formula', cost_price: 39, sale_price: 49, quantity: 5, min_stock: 8, expiry_date: '2027-05-30' },
+      { id: crypto.randomUUID(), department: 'baby_milk', name_ar: 'حليب بيبيلاك 3 للنمو (400 جم)', name_en: 'Bebelac 3 Growing Up Milk 400g', barcode: '6283003004', category: 'infant_formula', cost_price: 31, sale_price: 41, quantity: 20, min_stock: 8, expiry_date: '2027-09-18' },
+
+      // حفاضات أطفال (3 أصناف)
+      { id: crypto.randomUUID(), department: 'diapers', name_ar: 'حفاضات بامبرز عناية مميزة مقاس 3', name_en: 'Pampers Premium Care Size 3', barcode: '6284004001', category: 'baby_diapers', cost_price: 54, sale_price: 68, quantity: 19, min_stock: 6, expiry_date: '2029-01-01' },
+      { id: crypto.randomUUID(), department: 'diapers', name_ar: 'حفاضات بامبرز عناية مميزة مقاس 4', name_en: 'Pampers Premium Care Size 4', barcode: '6284004002', category: 'baby_diapers', cost_price: 56, sale_price: 70, quantity: 21, min_stock: 6, expiry_date: '2029-01-01' },
+      { id: crypto.randomUUID(), department: 'diapers', name_ar: 'حفاضات هجيز إكسترا كير مقاس 2', name_en: 'Huggies Extra Care Diapers Size 2', barcode: '6284004003', category: 'baby_diapers', cost_price: 48, sale_price: 62, quantity: 15, min_stock: 6, expiry_date: '2029-01-01' }
     ];
 
     function getMedName(m) {
       return currentLang === 'en' ? (m.name_en || m.name_ar) : (m.name_ar || m.name_en);
+    }
+
+    function getDeptLabel(dept) {
+      const entry = departmentsMap[dept] || departmentsMap.medicines;
+      return currentLang === 'en' ? entry.en : entry.ar;
     }
 
     function getCategoryLabel(cat) {
@@ -574,7 +662,39 @@
       return p === 'card' ? 'بطاقة / مدى' : p === 'transfer' ? 'تحويل بنكي' : 'نقدي';
     }
 
+    function renderDeptFilterButtons() {
+      const keys = Object.keys(departmentsMap);
+      document.getElementById('posDeptFilters').innerHTML = keys.map(k => {
+        const count = k === 'all' ? medicines.length : medicines.filter(m => (m.department || 'medicines') === k).length;
+        const active = posDeptFilter === k;
+        return `<button onclick="setPosDept('${k}')" class="px-3 py-1.5 rounded-xl border transition ${active ? 'bg-blue-700 text-white border-blue-700' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'}">
+          ${getDeptLabel(k)} (${count})
+        </button>`;
+      }).join('');
+
+      document.getElementById('invDeptFilters').innerHTML = keys.map(k => {
+        const count = k === 'all' ? medicines.length : medicines.filter(m => (m.department || 'medicines') === k).length;
+        const active = invDeptFilter === k;
+        return `<button onclick="setInvDept('${k}')" class="px-3 py-1.5 rounded-xl border transition ${active ? 'bg-blue-700 text-white border-blue-700' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'}">
+          ${getDeptLabel(k)} (${count})
+        </button>`;
+      }).join('');
+    }
+
+    function setPosDept(dept) {
+      posDeptFilter = dept;
+      renderDeptFilterButtons();
+      renderPOSProducts();
+    }
+
+    function setInvDept(dept) {
+      invDeptFilter = dept;
+      renderDeptFilterButtons();
+      renderInventory();
+    }
+
     function renderAll() {
+      renderDeptFilterButtons();
       renderDashboard();
       renderPOSProducts();
       renderCart();
@@ -598,7 +718,7 @@
       document.getElementById('statAlertsCount').textContent = lowStock.length + expiring.length;
 
       document.getElementById('lowStockList').innerHTML = lowStock.length
-        ? lowStock.map(m => `<div class="flex justify-between p-2 rounded-lg bg-amber-50 text-amber-900"><span>${getMedName(m)}</span><span class="font-bold">${currentLang === 'ar' ? 'المتبقي:' : 'Left:'} ${m.quantity}</span></div>`).join('')
+        ? lowStock.map(m => `<div class="flex justify-between p-2 rounded-lg bg-amber-50 text-amber-900"><span>${getMedName(m)} <small class="opacity-75">(${getDeptLabel(m.department)})</small></span><span class="font-bold">${currentLang === 'ar' ? 'المتبقي:' : 'Left:'} ${m.quantity}</span></div>`).join('')
         : (currentLang === 'ar' ? 'لا توجد نواقص حالياً.' : 'No low stock items.');
 
       document.getElementById('expiringList').innerHTML = expiring.length
@@ -608,11 +728,14 @@
 
     function renderPOSProducts() {
       const q = document.getElementById('posSearch').value.trim().toLowerCase();
-      const filtered = medicines.filter(m =>
-        (m.name_ar || '').toLowerCase().includes(q) ||
-        (m.name_en || '').toLowerCase().includes(q) ||
-        (m.barcode || '').toLowerCase().includes(q)
-      );
+      const filtered = medicines.filter(m => {
+        const matchDept = posDeptFilter === 'all' || (m.department || 'medicines') === posDeptFilter;
+        const matchText =
+          (m.name_ar || '').toLowerCase().includes(q) ||
+          (m.name_en || '').toLowerCase().includes(q) ||
+          (m.barcode || '').toLowerCase().includes(q);
+        return matchDept && matchText;
+      });
       document.getElementById('posProducts').innerHTML = filtered.map(m => {
         const isAntibiotic = m.category === 'antibiotics';
         return `
@@ -622,7 +745,7 @@
               <div class="font-bold text-slate-800 text-sm">${getMedName(m)}</div>
               ${isAntibiotic ? `<span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">${i18n[currentLang].rxBadge}</span>` : ''}
             </div>
-            <div class="text-xs text-slate-500 mt-0.5">${getCategoryLabel(m.category)} • ${currentLang === 'ar' ? 'متوفر:' : 'Qty:'} ${m.quantity}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${getDeptLabel(m.department)} • ${getCategoryLabel(m.category)} • ${currentLang === 'ar' ? 'متوفر:' : 'Qty:'} ${m.quantity}</div>
             <div class="font-extrabold text-blue-700 mt-2">${formatMoney(m.sale_price)}</div>
           </button>
         `;
@@ -647,6 +770,7 @@
           medicine_id: med.id,
           name_ar: med.name_ar,
           name_en: med.name_en,
+          department: med.department || 'medicines',
           category: med.category,
           unit_price: Number(med.sale_price),
           unit_cost: Number(med.cost_price),
@@ -796,16 +920,20 @@
 
     function renderInventory() {
       const q = document.getElementById('invSearch').value.trim().toLowerCase();
-      const filtered = medicines.filter(m =>
-        (m.name_ar || '').toLowerCase().includes(q) ||
-        (m.name_en || '').toLowerCase().includes(q) ||
-        (m.barcode || '').toLowerCase().includes(q) ||
-        getCategoryLabel(m.category).toLowerCase().includes(q)
-      );
+      const filtered = medicines.filter(m => {
+        const matchDept = invDeptFilter === 'all' || (m.department || 'medicines') === invDeptFilter;
+        const matchText =
+          (m.name_ar || '').toLowerCase().includes(q) ||
+          (m.name_en || '').toLowerCase().includes(q) ||
+          (m.barcode || '').toLowerCase().includes(q) ||
+          getCategoryLabel(m.category).toLowerCase().includes(q);
+        return matchDept && matchText;
+      });
       document.getElementById('inventoryTable').innerHTML = filtered.map(m => `
         <tr class="hover:bg-slate-50">
           <td class="p-3 font-bold">${getMedName(m)}</td>
           <td class="p-3 text-slate-500">${m.barcode || '-'}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-800 text-xs font-bold">${getDeptLabel(m.department)}</span></td>
           <td class="p-3">${getCategoryLabel(m.category)}</td>
           <td class="p-3">${formatMoney(m.cost_price)}</td>
           <td class="p-3 font-semibold text-blue-700">${formatMoney(m.sale_price)}</td>
@@ -953,7 +1081,7 @@
     function returnFullInvoice() {
       const sale = sales.find(s => s.id === activeReturnSaleId);
       if (!sale) return;
-      if (!confirm(currentLang === 'ar' ? 'تأكيد استرجاع كامل الفاتورة وإعادة الأدوية للمخزون؟' : 'Confirm returning the entire invoice?')) return;
+      if (!confirm(currentLang === 'ar' ? 'تأكيد استرجاع كامل الفاتورة وإعادة الأصناف للمخزون؟' : 'Confirm returning the entire invoice?')) return;
       const map = {};
       sale.sale_items.forEach((item, idx) => {
         map[idx] = Math.max(0, Number(item.quantity) - Number(item.returned_qty || 0));
@@ -965,7 +1093,7 @@
     function openMedicineModal() {
       document.getElementById('medicineForm').reset();
       document.getElementById('medId').value = '';
-      document.getElementById('medicineModalTitle').textContent = currentLang === 'ar' ? 'إضافة دواء جديد' : 'Add New Medicine';
+      document.getElementById('medicineModalTitle').textContent = currentLang === 'ar' ? 'إضافة صنف جديد' : 'Add New Item';
       document.getElementById('medicineModal').classList.remove('hidden');
       document.getElementById('medicineModal').classList.add('flex');
     }
@@ -982,13 +1110,14 @@
       document.getElementById('medNameAr').value = m.name_ar || '';
       document.getElementById('medNameEn').value = m.name_en || '';
       document.getElementById('medBarcode').value = m.barcode || '';
+      document.getElementById('medDepartment').value = m.department || 'medicines';
       document.getElementById('medCategory').value = m.category || 'general';
       document.getElementById('medCost').value = m.cost_price;
       document.getElementById('medPrice').value = m.sale_price;
       document.getElementById('medQty').value = m.quantity;
       document.getElementById('medMinStock').value = m.min_stock ?? 10;
       document.getElementById('medExpiry').value = m.expiry_date || '';
-      document.getElementById('medicineModalTitle').textContent = currentLang === 'ar' ? 'تعديل بيانات الدواء' : 'Edit Medicine';
+      document.getElementById('medicineModalTitle').textContent = currentLang === 'ar' ? 'تعديل بيانات الصنف' : 'Edit Item';
       document.getElementById('medicineModal').classList.remove('hidden');
       document.getElementById('medicineModal').classList.add('flex');
     }
@@ -1000,6 +1129,7 @@
         name_ar: document.getElementById('medNameAr').value.trim(),
         name_en: document.getElementById('medNameEn').value.trim(),
         barcode: document.getElementById('medBarcode').value.trim() || null,
+        department: document.getElementById('medDepartment').value,
         category: document.getElementById('medCategory').value,
         cost_price: Number(document.getElementById('medCost').value),
         sale_price: Number(document.getElementById('medPrice').value),
@@ -1020,7 +1150,7 @@
     });
 
     function deleteMedicine(id) {
-      if (!confirm(currentLang === 'ar' ? 'هل أنت متأكد من حذف هذا الدواء؟' : 'Are you sure you want to delete this medicine?')) return;
+      if (!confirm(currentLang === 'ar' ? 'هل أنت متأكد من حذف هذا الصنف؟' : 'Are you sure you want to delete this item?')) return;
       medicines = medicines.filter(m => m.id !== id);
       saveLocal();
       renderAll();
@@ -1067,7 +1197,7 @@
     }
 
     function resetToDefaultData() {
-      if (!confirm(currentLang === 'ar' ? 'هل تريد استعادة البيانات الافتراضية ومسح التعديلات الحالية؟' : 'Restore default data and reset current changes?')) return;
+      if (!confirm(currentLang === 'ar' ? 'هل تريد استعادة الأصناف الافتراضية (30 صنفاً) ومسح التعديلات الحالية؟' : 'Restore default 30 items and reset current changes?')) return;
       medicines = structuredClone(sampleMedicines);
       sales = [];
       saveLocal();
