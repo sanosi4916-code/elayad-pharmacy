@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نظام إدارة صيدلية الإياد</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -18,18 +17,12 @@
     .marquee-text {
       display: inline-block;
       padding-right: 100%;
-      animation: marquee-rtl 28s linear infinite;
-    }
-    .marquee-text.fast {
-      animation: marquee-rtl 18s linear infinite;
+      animation: marquee-rtl 34s linear infinite;
     }
     html[dir="ltr"] .marquee-text {
       padding-right: 0;
       padding-left: 100%;
-      animation: marquee-ltr 28s linear infinite;
-    }
-    html[dir="ltr"] .marquee-text.fast {
-      animation: marquee-ltr 18s linear infinite;
+      animation: marquee-ltr 34s linear infinite;
     }
     @keyframes marquee-rtl {
       0% { transform: translateX(-100%); }
@@ -88,18 +81,11 @@
 
   <main class="max-w-7xl mx-auto px-4 py-5 no-print space-y-5">
 
-    <!-- الشريطان المتحركان فوق لوحة التحكم -->
-    <div class="space-y-2">
-      <div class="marquee-container bg-blue-50 border border-blue-200 text-blue-900 rounded-xl py-2 shadow-sm">
-        <span class="marquee-text fast font-extrabold text-base">
-          بسم الله الرحمن الرحيم
-        </span>
-      </div>
-      <div class="marquee-container bg-gradient-to-l from-sky-100 via-blue-50 to-sky-100 border border-sky-200 text-blue-950 rounded-xl py-2.5 shadow-sm">
-        <span class="marquee-text font-bold text-sm sm:text-base">
-          قال تعالى: ﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ﴾ [النمل: 19]
-        </span>
-      </div>
+    <!-- شريط متحرك واحد يجمع البسملة والآية فوق لوحة التحكم -->
+    <div class="marquee-container bg-gradient-to-l from-sky-100 via-blue-50 to-sky-100 border border-sky-200 text-blue-950 rounded-xl py-2.5 shadow-sm">
+      <span class="marquee-text font-bold text-sm sm:text-base">
+        بسم الله الرحمن الرحيم &nbsp;&nbsp;—&nbsp;&nbsp; قال تعالى: ﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ﴾ [النمل: 19]
+      </span>
     </div>
 
     <!-- 1) لوحة التحكم -->
@@ -151,7 +137,20 @@
           <input id="posCustomer" type="text" placeholder="اسم العميل (اختياري)"
             class="w-full px-3 py-2 mb-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
 
-          <div id="cartItems" class="flex-1 space-y-2 min-h-[160px] max-h-[300px] overflow-y-auto border-y border-slate-100 py-3">
+          <!-- خيار الوصفة الطبية والجرعة اليدوية -->
+          <div class="mb-3 p-3 rounded-xl bg-blue-50/70 border border-blue-100 space-y-2">
+            <label class="flex items-center gap-2 text-sm font-bold text-blue-950 cursor-pointer">
+              <input id="hasPrescription" type="checkbox" onchange="togglePrescriptionBox()" class="w-4 h-4 accent-blue-700" />
+              <span id="lblPrescription">وصفة طبية معتمدة (مطلوبة للمضادات الحيوية)</span>
+            </label>
+            <div id="dosageBox" class="hidden">
+              <label for="manualDosage" id="lblManualDosage" class="block text-xs font-semibold text-slate-700 mb-1">الجرعة (كتابة يدوية):</label>
+              <input id="manualDosage" type="text" placeholder="مثال: كبسولة كل 8 ساعات لمدة 5 أيام"
+                class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <div id="cartItems" class="flex-1 space-y-2 min-h-[150px] max-h-[260px] overflow-y-auto border-y border-slate-100 py-3">
             <p class="text-sm text-slate-400 text-center py-6">السلة فارغة</p>
           </div>
 
@@ -230,7 +229,7 @@
               <th class="p-3" id="thPay">الدفع</th>
               <th class="p-3" id="thInvTotal">الإجمالي</th>
               <th class="p-3" id="thProfit">الربح</th>
-              <th class="p-3 text-center" id="thPrint">طباعة</th>
+              <th class="p-3 text-center" id="thActionsSale">إجراءات</th>
             </tr>
           </thead>
           <tbody id="salesTable" class="divide-y divide-slate-100"></tbody>
@@ -271,9 +270,13 @@
       <h3 id="medicineModalTitle" class="text-lg font-extrabold mb-4 text-blue-900">إضافة دواء جديد</h3>
       <form id="medicineForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
         <input type="hidden" id="medId" />
-        <div class="sm:col-span-2">
-          <label class="block text-slate-600 mb-1">اسم الدواء *</label>
-          <input id="medName" required class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+        <div>
+          <label class="block text-slate-600 mb-1">اسم الدواء (عربي) *</label>
+          <input id="medNameAr" required class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+        </div>
+        <div>
+          <label class="block text-slate-600 mb-1">Medicine Name (EN) *</label>
+          <input id="medNameEn" required class="w-full px-3 py-2 rounded-xl border border-slate-200" dir="ltr" />
         </div>
         <div>
           <label class="block text-slate-600 mb-1">الباركود</label>
@@ -281,7 +284,12 @@
         </div>
         <div>
           <label class="block text-slate-600 mb-1">التصنيف</label>
-          <input id="medCategory" value="عام" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+          <select id="medCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200">
+            <option value="analgesics">مسكنات / Analgesics</option>
+            <option value="antibiotics">مضادات حيوية / Antibiotics</option>
+            <option value="vitamins">فيتامينات / Vitamins</option>
+            <option value="general">عام / General</option>
+          </select>
         </div>
         <div>
           <label class="block text-slate-600 mb-1">سعر التكلفة *</label>
@@ -311,13 +319,41 @@
     </div>
   </div>
 
+  <!-- نافذة استرجاع الفاتورة / الأدوية -->
+  <div id="returnModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl w-full max-w-xl p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="returnModalTitle" class="text-lg font-extrabold text-blue-900">استرجاع مبيعات الفاتورة</h3>
+        <button onclick="closeReturnModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+      <div id="returnInvoiceMeta" class="text-xs text-slate-500"></div>
+      <div id="returnItemsList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      <div>
+        <label id="lblReturnReason" class="block text-xs font-semibold text-slate-600 mb-1">سبب الاسترجاع (اختياري)</label>
+        <input id="returnReason" type="text" placeholder="مثال: عبوة غير مناسبة / خطأ في الصرف"
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button onclick="returnFullInvoice()" id="btnReturnFull" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-sm font-bold">
+          استرجاع الفاتورة كاملة
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closeReturnModal()" id="btnCancelReturn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm">إلغاء</button>
+          <button onclick="confirmReturnItems()" id="btnConfirmReturn" class="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold">
+            تأكيد الاسترجاع
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- منطقة الطباعة المخفية للفاتورة -->
   <div id="printArea" class="hidden p-6 max-w-md mx-auto bg-white text-black"></div>
 
   <script>
     const STORAGE_KEYS = {
-      medicines: 'elayad_medicines',
-      sales: 'elayad_sales',
+      medicines: 'elayad_medicines_v2',
+      sales: 'elayad_sales_v2',
       lang: 'elayad_lang'
     };
 
@@ -325,6 +361,14 @@
     let medicines = [];
     let sales = [];
     let cart = [];
+    let activeReturnSaleId = null;
+
+    const categoriesMap = {
+      analgesics: { ar: 'مسكنات', en: 'Analgesics' },
+      antibiotics: { ar: 'مضادات حيوية', en: 'Antibiotics' },
+      vitamins: { ar: 'فيتامينات', en: 'Vitamins' },
+      general: { ar: 'عام', en: 'General' }
+    };
 
     const i18n = {
       ar: {
@@ -342,6 +386,9 @@
         lowStockTitle: 'نواقص المخزون',
         expiringTitle: 'أدوية قريبة الانتهاء (خلال 30 يوماً) أو منتهية',
         cartTitle: 'سلة الفاتورة',
+        prescription: 'وصفة طبية معتمدة (مطلوبة للمضادات الحيوية)',
+        manualDosage: 'الجرعة (كتابة يدوية):',
+        dosagePlaceholder: 'مثال: كبسولة كل 8 ساعات لمدة 5 أيام',
         subtotal: 'المجموع الفرعي:',
         discount: 'الخصم:',
         payment: 'طريقة الدفع:',
@@ -355,6 +402,16 @@
         restoreTitle: 'استرجاع البيانات',
         restoreDesc: 'اختر ملف النسخة الاحتياطية (JSON) لاستعادة جميع بيانات الأدوية والمبيعات.',
         resetDefault: 'استعادة البيانات الافتراضية',
+        rxBadge: 'وصفة طبية مطلوبة',
+        rxAlert: 'لا يمكن صرف المضادات الحيوية إلا بوصفة طبية معتمدة. يرجى تفعيل خيار "وصفة طبية معتمدة" أولاً.',
+        dosageAlert: 'يرجى كتابة الجرعة يدوياً عند وجود وصفة طبية.',
+        returnBtn: 'استرجاع',
+        returnedFull: 'مرتجع كلي',
+        returnedPartial: 'مرتجع جزئي',
+        returnModalTitle: 'استرجاع مبيعات الفاتورة',
+        returnFull: 'استرجاع الفاتورة كاملة',
+        confirmReturn: 'تأكيد الاسترجاع',
+        cancel: 'إلغاء',
         currency: 'ر.س',
         locale: 'ar-SA'
       },
@@ -373,6 +430,9 @@
         lowStockTitle: 'Low Stock Items',
         expiringTitle: 'Expiring (within 30 days) or Expired',
         cartTitle: 'Invoice Cart',
+        prescription: 'Approved Prescription (Required for Antibiotics)',
+        manualDosage: 'Dosage (Manual Entry):',
+        dosagePlaceholder: 'e.g. 1 capsule every 8 hours for 5 days',
         subtotal: 'Subtotal:',
         discount: 'Discount:',
         payment: 'Payment Method:',
@@ -386,16 +446,41 @@
         restoreTitle: 'Restore Data',
         restoreDesc: 'Select a backup JSON file to restore all medicines and sales data.',
         resetDefault: 'Restore Default Data',
+        rxBadge: 'Rx Required',
+        rxAlert: 'Antibiotics cannot be dispensed without an approved prescription. Please check "Approved Prescription" first.',
+        dosageAlert: 'Please enter the dosage manually when a prescription is selected.',
+        returnBtn: 'Return',
+        returnedFull: 'Full Return',
+        returnedPartial: 'Partial Return',
+        returnModalTitle: 'Return Invoice Items',
+        returnFull: 'Return Full Invoice',
+        confirmReturn: 'Confirm Return',
+        cancel: 'Cancel',
         currency: 'SAR',
         locale: 'en-US'
       }
     };
 
     const sampleMedicines = [
-      { id: crypto.randomUUID(), name: 'بنادول إكسترا 500 ملغ', barcode: '6281001001', category: 'مسكنات', cost_price: 8, sale_price: 12.5, quantity: 40, min_stock: 10, expiry_date: '2027-08-15' },
-      { id: crypto.randomUUID(), name: 'أموكسيسيلين 500 ملغ', barcode: '6281001002', category: 'مضادات حيوية', cost_price: 18, sale_price: 26, quantity: 6, min_stock: 10, expiry_date: '2027-01-10' },
-      { id: crypto.randomUUID(), name: 'فيتامين سي فوار', barcode: '6281001003', category: 'فيتامينات', cost_price: 15, sale_price: 24, quantity: 22, min_stock: 8, expiry_date: '2026-12-30' }
+      { id: crypto.randomUUID(), name_ar: 'بنادول إكسترا 500 ملغ', name_en: 'Panadol Extra 500mg', barcode: '6281001001', category: 'analgesics', cost_price: 8, sale_price: 12.5, quantity: 40, min_stock: 10, expiry_date: '2027-08-15' },
+      { id: crypto.randomUUID(), name_ar: 'أموكسيسيلين 500 ملغ', name_en: 'Amoxicillin 500mg', barcode: '6281001002', category: 'antibiotics', cost_price: 18, sale_price: 26, quantity: 6, min_stock: 10, expiry_date: '2027-01-10' },
+      { id: crypto.randomUUID(), name_ar: 'فيتامين سي فوار', name_en: 'Vitamin C Effervescent', barcode: '6281001003', category: 'vitamins', cost_price: 15, sale_price: 24, quantity: 22, min_stock: 8, expiry_date: '2026-12-30' }
     ];
+
+    function getMedName(m) {
+      return currentLang === 'en' ? (m.name_en || m.name_ar) : (m.name_ar || m.name_en);
+    }
+
+    function getCategoryLabel(cat) {
+      const entry = categoriesMap[cat] || categoriesMap.general;
+      return currentLang === 'en' ? entry.en : entry.ar;
+    }
+
+    function togglePrescriptionBox() {
+      const checked = document.getElementById('hasPrescription').checked;
+      document.getElementById('dosageBox').classList.toggle('hidden', !checked);
+      if (!checked) document.getElementById('manualDosage').value = '';
+    }
 
     function updateClock() {
       const now = new Date();
@@ -437,6 +522,9 @@
       document.getElementById('lblLowStockTitle').textContent = t.lowStockTitle;
       document.getElementById('lblExpiringTitle').textContent = t.expiringTitle;
       document.getElementById('lblCartTitle').textContent = t.cartTitle;
+      document.getElementById('lblPrescription').textContent = t.prescription;
+      document.getElementById('lblManualDosage').textContent = t.manualDosage;
+      document.getElementById('manualDosage').placeholder = t.dosagePlaceholder;
       document.getElementById('lblSubtotal').textContent = t.subtotal;
       document.getElementById('lblDiscount').textContent = t.discount;
       document.getElementById('lblPayment').textContent = t.payment;
@@ -450,6 +538,10 @@
       document.getElementById('lblRestoreTitle').textContent = t.restoreTitle;
       document.getElementById('lblRestoreDesc').textContent = t.restoreDesc;
       document.getElementById('btnResetDefault').textContent = t.resetDefault;
+      document.getElementById('returnModalTitle').textContent = t.returnModalTitle;
+      document.getElementById('btnReturnFull').textContent = t.returnFull;
+      document.getElementById('btnConfirmReturn').textContent = t.confirmReturn;
+      document.getElementById('btnCancelReturn').textContent = t.cancel;
 
       const alignClass = lang === 'ar' ? 'w-full text-sm text-right' : 'w-full text-sm text-left';
       document.getElementById('invTableTag').className = alignClass;
@@ -506,32 +598,46 @@
       document.getElementById('statAlertsCount').textContent = lowStock.length + expiring.length;
 
       document.getElementById('lowStockList').innerHTML = lowStock.length
-        ? lowStock.map(m => `<div class="flex justify-between p-2 rounded-lg bg-amber-50 text-amber-900"><span>${m.name}</span><span class="font-bold">${currentLang === 'ar' ? 'المتبقي:' : 'Left:'} ${m.quantity}</span></div>`).join('')
+        ? lowStock.map(m => `<div class="flex justify-between p-2 rounded-lg bg-amber-50 text-amber-900"><span>${getMedName(m)}</span><span class="font-bold">${currentLang === 'ar' ? 'المتبقي:' : 'Left:'} ${m.quantity}</span></div>`).join('')
         : (currentLang === 'ar' ? 'لا توجد نواقص حالياً.' : 'No low stock items.');
 
       document.getElementById('expiringList').innerHTML = expiring.length
-        ? expiring.map(m => `<div class="flex justify-between p-2 rounded-lg bg-rose-50 text-rose-900"><span>${m.name}</span><span class="font-bold">${m.expiry_date}</span></div>`).join('')
+        ? expiring.map(m => `<div class="flex justify-between p-2 rounded-lg bg-rose-50 text-rose-900"><span>${getMedName(m)}</span><span class="font-bold">${m.expiry_date}</span></div>`).join('')
         : (currentLang === 'ar' ? 'لا توجد تنبيهات صلاحية حالياً.' : 'No expiry alerts.');
     }
 
     function renderPOSProducts() {
       const q = document.getElementById('posSearch').value.trim().toLowerCase();
       const filtered = medicines.filter(m =>
-        m.name.toLowerCase().includes(q) || (m.barcode || '').toLowerCase().includes(q)
+        (m.name_ar || '').toLowerCase().includes(q) ||
+        (m.name_en || '').toLowerCase().includes(q) ||
+        (m.barcode || '').toLowerCase().includes(q)
       );
-      document.getElementById('posProducts').innerHTML = filtered.map(m => `
-        <button onclick="addToCart('${m.id}')" ${m.quantity <= 0 ? 'disabled' : ''}
-          class="p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 transition disabled:opacity-40 ${currentLang === 'ar' ? 'text-right' : 'text-left'}">
-          <div class="font-bold text-slate-800 text-sm">${m.name}</div>
-          <div class="text-xs text-slate-500 mt-0.5">${m.category || 'عام'} • ${currentLang === 'ar' ? 'متوفر:' : 'Qty:'} ${m.quantity}</div>
-          <div class="font-extrabold text-blue-700 mt-2">${formatMoney(m.sale_price)}</div>
-        </button>
-      `).join('');
+      document.getElementById('posProducts').innerHTML = filtered.map(m => {
+        const isAntibiotic = m.category === 'antibiotics';
+        return `
+          <button onclick="addToCart('${m.id}')" ${m.quantity <= 0 ? 'disabled' : ''}
+            class="p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 transition disabled:opacity-40 ${currentLang === 'ar' ? 'text-right' : 'text-left'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-bold text-slate-800 text-sm">${getMedName(m)}</div>
+              ${isAntibiotic ? `<span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">${i18n[currentLang].rxBadge}</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5">${getCategoryLabel(m.category)} • ${currentLang === 'ar' ? 'متوفر:' : 'Qty:'} ${m.quantity}</div>
+            <div class="font-extrabold text-blue-700 mt-2">${formatMoney(m.sale_price)}</div>
+          </button>
+        `;
+      }).join('');
     }
 
     function addToCart(id) {
       const med = medicines.find(m => m.id === id);
       if (!med || med.quantity <= 0) return;
+
+      const hasRx = document.getElementById('hasPrescription').checked;
+      if (med.category === 'antibiotics' && !hasRx) {
+        return alert(i18n[currentLang].rxAlert);
+      }
+
       const existing = cart.find(c => c.medicine_id === id);
       if (existing) {
         if (existing.quantity < med.quantity) existing.quantity++;
@@ -539,10 +645,13 @@
       } else {
         cart.push({
           medicine_id: med.id,
-          medicine_name: med.name,
+          name_ar: med.name_ar,
+          name_en: med.name_en,
+          category: med.category,
           unit_price: Number(med.sale_price),
           unit_cost: Number(med.cost_price),
-          quantity: 1
+          quantity: 1,
+          returned_qty: 0
         });
       }
       renderCart();
@@ -561,6 +670,8 @@
       cart = [];
       document.getElementById('cartDiscount').value = 0;
       document.getElementById('posCustomer').value = '';
+      document.getElementById('hasPrescription').checked = false;
+      togglePrescriptionBox();
       renderCart();
     }
 
@@ -572,7 +683,7 @@
         container.innerHTML = cart.map((item, idx) => `
           <div class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl text-sm">
             <div>
-              <div class="font-bold text-slate-800">${item.medicine_name}</div>
+              <div class="font-bold text-slate-800">${getMedName(item)}</div>
               <div class="text-xs text-slate-500">${formatMoney(item.unit_price)}</div>
             </div>
             <div class="flex items-center gap-1.5">
@@ -592,6 +703,18 @@
 
     function completeSale() {
       if (!cart.length) return alert(currentLang === 'ar' ? 'السلة فارغة.' : 'Cart is empty.');
+
+      const hasRx = document.getElementById('hasPrescription').checked;
+      const manualDosage = document.getElementById('manualDosage').value.trim();
+      const hasAntibiotic = cart.some(item => item.category === 'antibiotics');
+
+      if (hasAntibiotic && !hasRx) {
+        return alert(i18n[currentLang].rxAlert);
+      }
+      if (hasRx && !manualDosage) {
+        return alert(i18n[currentLang].dosageAlert);
+      }
+
       const subtotal = cart.reduce((a, b) => a + b.unit_price * b.quantity, 0);
       const totalCost = cart.reduce((a, b) => a + b.unit_cost * b.quantity, 0);
       const discount = Math.max(0, Number(document.getElementById('cartDiscount').value || 0));
@@ -604,6 +727,8 @@
         id: crypto.randomUUID(),
         invoice_number,
         customer_name,
+        has_prescription: hasRx,
+        dosage: hasRx ? manualDosage : null,
         payment_method,
         subtotal,
         discount,
@@ -611,8 +736,10 @@
         total,
         total_cost: totalCost,
         profit: total - totalCost,
+        status: 'completed',
+        returns: [],
         created_at: new Date().toISOString(),
-        sale_items: [...cart]
+        sale_items: cart.map(c => ({ ...c, returned_qty: 0 }))
       };
 
       for (const item of cart) {
@@ -631,36 +758,36 @@
       const items = sale.sale_items || [];
       area.innerHTML = `
         <div style="text-align:center; border-bottom:1px dashed #333; padding-bottom:10px; margin-bottom:10px;">
-          <h2 style="margin:0; font-size:20px;">صيدلية الإياد</h2>
-          <p style="margin:4px 0 0; font-size:12px;">فاتورة مبيعات</p>
-          <p style="margin:2px 0; font-size:12px;">رقم: ${sale.invoice_number} | ${new Date(sale.created_at).toLocaleString('ar-SA')}</p>
-          ${sale.customer_name ? `<p style="margin:2px 0; font-size:12px;">العميل: ${sale.customer_name}</p>` : ''}
+          <h2 style="margin:0; font-size:20px;">${i18n[currentLang].brand}</h2>
+          <p style="margin:4px 0 0; font-size:12px;">${currentLang === 'ar' ? 'فاتورة مبيعات' : 'Sales Invoice'}</p>
+          <p style="margin:2px 0; font-size:12px;">${sale.invoice_number} | ${new Date(sale.created_at).toLocaleString(i18n[currentLang].locale)}</p>
+          ${sale.customer_name ? `<p style="margin:2px 0; font-size:12px;">${currentLang === 'ar' ? 'العميل:' : 'Customer:'} ${sale.customer_name}</p>` : ''}
+          ${sale.has_prescription ? `<p style="margin:4px 0 0; font-size:12px; font-weight:bold;">${currentLang === 'ar' ? 'الجرعة:' : 'Dosage:'} ${sale.dosage}</p>` : ''}
         </div>
         <table style="width:100%; font-size:12px; border-collapse:collapse;">
           <thead>
             <tr style="border-bottom:1px solid #999;">
-              <th style="text-align:right; padding:4px 0;">الصنف</th>
-              <th style="text-align:center;">الكمية</th>
-              <th style="text-align:left;">المجموع</th>
+              <th style="text-align:${currentLang === 'ar' ? 'right' : 'left'}; padding:4px 0;">${currentLang === 'ar' ? 'الصنف' : 'Item'}</th>
+              <th style="text-align:center;">${currentLang === 'ar' ? 'الكمية' : 'Qty'}</th>
+              <th style="text-align:${currentLang === 'ar' ? 'left' : 'right'};">${currentLang === 'ar' ? 'المجموع' : 'Total'}</th>
             </tr>
           </thead>
           <tbody>
             ${items.map(i => `
               <tr>
-                <td style="padding:4px 0;">${i.medicine_name}</td>
+                <td style="padding:4px 0;">${getMedName(i)}</td>
                 <td style="text-align:center;">${i.quantity}</td>
-                <td style="text-align:left;">${(i.unit_price * i.quantity).toFixed(2)}</td>
+                <td style="text-align:${currentLang === 'ar' ? 'left' : 'right'};">${(i.unit_price * i.quantity).toFixed(2)}</td>
               </tr>
             `).join('')}
           </tbody>
         </table>
         <div style="border-top:1px dashed #333; margin-top:10px; padding-top:8px; font-size:13px;">
-          <div style="display:flex; justify-content:space-between;"><span>المجموع الفرعي:</span><span>${formatMoney(sale.subtotal)}</span></div>
-          <div style="display:flex; justify-content:space-between;"><span>الخصم:</span><span>${formatMoney(sale.discount)}</span></div>
-          <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:15px; margin-top:4px;"><span>الإجمالي:</span><span>${formatMoney(sale.total)}</span></div>
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:4px;"><span>طريقة الدفع:</span><span>${paymentLabel(sale.payment_method)}</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>${i18n[currentLang].subtotal}</span><span>${formatMoney(sale.subtotal)}</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>${i18n[currentLang].discount}</span><span>${formatMoney(sale.discount)}</span></div>
+          <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:15px; margin-top:4px;"><span>${i18n[currentLang].total}</span><span>${formatMoney(sale.total)}</span></div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:4px;"><span>${i18n[currentLang].payment}</span><span>${paymentLabel(sale.payment_method)}</span></div>
         </div>
-        <p style="text-align:center; font-size:11px; margin-top:14px;">شكراً لتعاملكم مع صيدلية الإياد - نتمنى لكم دوام الصحة والعافية</p>
       `;
       area.classList.remove('hidden');
       window.print();
@@ -670,13 +797,16 @@
     function renderInventory() {
       const q = document.getElementById('invSearch').value.trim().toLowerCase();
       const filtered = medicines.filter(m =>
-        m.name.toLowerCase().includes(q) || (m.barcode || '').toLowerCase().includes(q) || (m.category || '').toLowerCase().includes(q)
+        (m.name_ar || '').toLowerCase().includes(q) ||
+        (m.name_en || '').toLowerCase().includes(q) ||
+        (m.barcode || '').toLowerCase().includes(q) ||
+        getCategoryLabel(m.category).toLowerCase().includes(q)
       );
       document.getElementById('inventoryTable').innerHTML = filtered.map(m => `
         <tr class="hover:bg-slate-50">
-          <td class="p-3 font-bold">${m.name}</td>
+          <td class="p-3 font-bold">${getMedName(m)}</td>
           <td class="p-3 text-slate-500">${m.barcode || '-'}</td>
-          <td class="p-3">${m.category || 'عام'}</td>
+          <td class="p-3">${getCategoryLabel(m.category)}</td>
           <td class="p-3">${formatMoney(m.cost_price)}</td>
           <td class="p-3 font-semibold text-blue-700">${formatMoney(m.sale_price)}</td>
           <td class="p-3 font-bold ${m.quantity <= (m.min_stock ?? 10) ? 'text-rose-600' : ''}">${m.quantity}</td>
@@ -690,19 +820,146 @@
     }
 
     function renderSales() {
-      document.getElementById('salesTable').innerHTML = sales.map(s => `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3 font-bold">${s.invoice_number}</td>
-          <td class="p-3 text-slate-500">${new Date(s.created_at).toLocaleString(i18n[currentLang].locale)}</td>
-          <td class="p-3">${s.customer_name || (currentLang === 'ar' ? 'عميل نقدي' : 'Walk-in')}</td>
-          <td class="p-3">${paymentLabel(s.payment_method)}</td>
-          <td class="p-3 font-bold text-blue-700">${formatMoney(s.total)}</td>
-          <td class="p-3 font-semibold text-emerald-700">${formatMoney(s.profit ?? (s.total - (s.total_cost || 0)))}</td>
-          <td class="p-3 text-center">
-            <button onclick='printInvoice(${JSON.stringify(s).replace(/'/g, "&#39;")})' class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">${currentLang === 'ar' ? 'طباعة' : 'Print'}</button>
-          </td>
-        </tr>
-      `).join('');
+      document.getElementById('salesTable').innerHTML = sales.map(s => {
+        const badge = s.status === 'returned'
+          ? `<span class="mr-2 text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">${i18n[currentLang].returnedFull}</span>`
+          : s.status === 'partial_return'
+          ? `<span class="mr-2 text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">${i18n[currentLang].returnedPartial}</span>`
+          : '';
+        const canReturn = s.status !== 'returned';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-bold">${s.invoice_number}${badge}</td>
+            <td class="p-3 text-slate-500">${new Date(s.created_at).toLocaleString(i18n[currentLang].locale)}</td>
+            <td class="p-3">${s.customer_name || (currentLang === 'ar' ? 'عميل نقدي' : 'Walk-in')}</td>
+            <td class="p-3">${paymentLabel(s.payment_method)}</td>
+            <td class="p-3 font-bold text-blue-700">${formatMoney(s.total)}</td>
+            <td class="p-3 font-semibold text-emerald-700">${formatMoney(s.profit ?? (s.total - (s.total_cost || 0)))}</td>
+            <td class="p-3 text-center space-x-1 space-x-reverse">
+              <button onclick='printInvoice(${JSON.stringify(s).replace(/'/g, "&#39;")})' class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">${currentLang === 'ar' ? 'طباعة' : 'Print'}</button>
+              ${canReturn ? `<button onclick="openReturnModal('${s.id}')" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold">${i18n[currentLang].returnBtn}</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openReturnModal(saleId) {
+      const sale = sales.find(s => s.id === saleId);
+      if (!sale) return;
+      activeReturnSaleId = saleId;
+      document.getElementById('returnReason').value = '';
+      document.getElementById('returnInvoiceMeta').textContent =
+        `${sale.invoice_number} • ${new Date(sale.created_at).toLocaleString(i18n[currentLang].locale)}`;
+
+      const items = sale.sale_items || [];
+      document.getElementById('returnItemsList').innerHTML = items.map((item, idx) => {
+        const returned = Number(item.returned_qty || 0);
+        const remaining = Math.max(0, Number(item.quantity) - returned);
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 text-sm">
+            <div>
+              <div class="font-bold text-slate-800">${getMedName(item)}</div>
+              <div class="text-xs text-slate-500">
+                ${currentLang === 'ar' ? 'المباع:' : 'Sold:'} ${item.quantity} |
+                ${currentLang === 'ar' ? 'المرتجع سابقاً:' : 'Returned:'} ${returned} |
+                ${formatMoney(item.unit_price)}
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-slate-600">${currentLang === 'ar' ? 'كمية الاسترجاع:' : 'Return Qty:'}</label>
+              <input type="number" min="0" max="${remaining}" value="0" data-return-idx="${idx}"
+                ${remaining === 0 ? 'disabled' : ''}
+                class="return-qty-input w-20 px-2 py-1 rounded-lg border border-slate-300 bg-white text-center font-bold" />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('returnModal').classList.remove('hidden');
+      document.getElementById('returnModal').classList.add('flex');
+    }
+
+    function closeReturnModal() {
+      activeReturnSaleId = null;
+      document.getElementById('returnModal').classList.add('hidden');
+      document.getElementById('returnModal').classList.remove('flex');
+    }
+
+    function applyReturnQuantities(quantitiesByIdx, reason) {
+      const sale = sales.find(s => s.id === activeReturnSaleId);
+      if (!sale) return;
+
+      let totalRefund = 0;
+      let totalCostRefund = 0;
+      let anyReturned = false;
+      const returnedLines = [];
+
+      sale.sale_items.forEach((item, idx) => {
+        const returnedSoFar = Number(item.returned_qty || 0);
+        const maxReturnable = Math.max(0, Number(item.quantity) - returnedSoFar);
+        const qty = Math.min(maxReturnable, Math.max(0, Number(quantitiesByIdx[idx] || 0)));
+        if (qty > 0) {
+          anyReturned = true;
+          item.returned_qty = returnedSoFar + qty;
+          totalRefund += qty * Number(item.unit_price || 0);
+          totalCostRefund += qty * Number(item.unit_cost || 0);
+          returnedLines.push({ medicine_id: item.medicine_id, quantity: qty });
+
+          const med = medicines.find(m => m.id === item.medicine_id);
+          if (med) med.quantity = Number(med.quantity || 0) + qty;
+        }
+      });
+
+      if (!anyReturned) {
+        return alert(currentLang === 'ar' ? 'يرجى تحديد كمية للاسترجاع.' : 'Please enter a quantity to return.');
+      }
+
+      sale.total = Math.max(0, Number(sale.total || 0) - totalRefund);
+      sale.subtotal = Math.max(0, Number(sale.subtotal || 0) - totalRefund);
+      sale.total_cost = Math.max(0, Number(sale.total_cost || 0) - totalCostRefund);
+      sale.profit = sale.total - sale.total_cost;
+
+      const allReturned = sale.sale_items.every(i => Number(i.returned_qty || 0) >= Number(i.quantity));
+      sale.status = allReturned ? 'returned' : 'partial_return';
+      sale.returns = sale.returns || [];
+      sale.returns.push({
+        at: new Date().toISOString(),
+        refund: totalRefund,
+        reason: reason || null,
+        items: returnedLines
+      });
+
+      saveLocal();
+      renderAll();
+      closeReturnModal();
+      alert(currentLang === 'ar'
+        ? `تم الاسترجاع بنجاح (${formatMoney(totalRefund)}) وأعيدت الكميات للمخزون.`
+        : `Return completed (${formatMoney(totalRefund)}) and stock updated.`);
+    }
+
+    function confirmReturnItems() {
+      const sale = sales.find(s => s.id === activeReturnSaleId);
+      if (!sale) return;
+      const inputs = document.querySelectorAll('.return-qty-input');
+      const map = {};
+      inputs.forEach(inp => {
+        map[inp.dataset.returnIdx] = Number(inp.value || 0);
+      });
+      const reason = document.getElementById('returnReason').value.trim();
+      applyReturnQuantities(map, reason);
+    }
+
+    function returnFullInvoice() {
+      const sale = sales.find(s => s.id === activeReturnSaleId);
+      if (!sale) return;
+      if (!confirm(currentLang === 'ar' ? 'تأكيد استرجاع كامل الفاتورة وإعادة الأدوية للمخزون؟' : 'Confirm returning the entire invoice?')) return;
+      const map = {};
+      sale.sale_items.forEach((item, idx) => {
+        map[idx] = Math.max(0, Number(item.quantity) - Number(item.returned_qty || 0));
+      });
+      const reason = document.getElementById('returnReason').value.trim();
+      applyReturnQuantities(map, reason);
     }
 
     function openMedicineModal() {
@@ -722,9 +979,10 @@
       const m = medicines.find(x => x.id === id);
       if (!m) return;
       document.getElementById('medId').value = m.id;
-      document.getElementById('medName').value = m.name;
+      document.getElementById('medNameAr').value = m.name_ar || '';
+      document.getElementById('medNameEn').value = m.name_en || '';
       document.getElementById('medBarcode').value = m.barcode || '';
-      document.getElementById('medCategory').value = m.category || 'عام';
+      document.getElementById('medCategory').value = m.category || 'general';
       document.getElementById('medCost').value = m.cost_price;
       document.getElementById('medPrice').value = m.sale_price;
       document.getElementById('medQty').value = m.quantity;
@@ -739,9 +997,10 @@
       e.preventDefault();
       const id = document.getElementById('medId').value;
       const payload = {
-        name: document.getElementById('medName').value.trim(),
+        name_ar: document.getElementById('medNameAr').value.trim(),
+        name_en: document.getElementById('medNameEn').value.trim(),
         barcode: document.getElementById('medBarcode').value.trim() || null,
-        category: document.getElementById('medCategory').value.trim() || 'عام',
+        category: document.getElementById('medCategory').value,
         cost_price: Number(document.getElementById('medCost').value),
         sale_price: Number(document.getElementById('medPrice').value),
         quantity: Number(document.getElementById('medQty').value),
@@ -767,7 +1026,6 @@
       renderAll();
     }
 
-    // النسخ الاحتياطي والاسترجاع
     function downloadBackup() {
       const backup = {
         app: 'Al-Eyad Pharmacy',
@@ -816,7 +1074,6 @@
       renderAll();
     }
 
-    // التبويبات والبحث
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => {
