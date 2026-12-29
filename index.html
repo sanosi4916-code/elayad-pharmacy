@@ -24,8 +24,14 @@
       gap: 3rem;
       animation: scroll-rtl 26s linear infinite;
     }
+    .marquee-track.footer-track {
+      animation: scroll-rtl 22s linear infinite;
+    }
     html[dir="ltr"] .marquee-track {
       animation: scroll-ltr 26s linear infinite;
+    }
+    html[dir="ltr"] .marquee-track.footer-track {
+      animation: scroll-ltr 22s linear infinite;
     }
     @keyframes scroll-rtl {
       0% { transform: translateX(0); }
@@ -46,7 +52,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- الهيدر الرئيسي باللون الأزرق -->
   <header class="bg-blue-800 text-white shadow-md no-print">
@@ -59,7 +65,7 @@
         </div>
       </div>
 
-      <!-- اليوم والتاريخ والساعة + تبديل اللغة -->
+      <!-- اليوم والتاريخ الميلادي والهجري والساعة + تبديل اللغة -->
       <div class="flex flex-wrap items-center gap-3 text-sm">
         <div id="liveClock" class="px-3.5 py-1.5 rounded-xl bg-blue-900/60 border border-blue-400/30 font-semibold text-blue-50 text-xs sm:text-sm">
           --
@@ -83,7 +89,7 @@
     </nav>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-5 no-print space-y-5">
+  <main class="max-w-7xl w-full mx-auto px-4 py-5 no-print space-y-5 flex-1">
 
     <!-- شريط متحرك مستمر يبدأ فوراً عند الانتهاء -->
     <div class="marquee-wrapper bg-gradient-to-l from-sky-100 via-blue-50 to-sky-100 border border-sky-200 text-blue-950 rounded-xl py-2.5 shadow-sm">
@@ -136,9 +142,7 @@
             <input id="posSearch" type="text" placeholder="ابحث باسم الصنف أو الباركود..."
               class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
-          <!-- فلاتر الأقسام في نقطة البيع -->
           <div id="posDeptFilters" class="flex flex-wrap gap-1.5 mb-4 text-xs font-bold"></div>
-
           <div id="posProducts" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 max-h-[540px] overflow-y-auto pr-1"></div>
         </div>
 
@@ -147,7 +151,6 @@
           <input id="posCustomer" type="text" placeholder="اسم العميل (اختياري)"
             class="w-full px-3 py-2 mb-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
 
-          <!-- خيار الوصفة الطبية والجرعة اليدوية -->
           <div class="mb-3 p-3 rounded-xl bg-blue-50/70 border border-blue-100 space-y-2">
             <label class="flex items-center gap-2 text-sm font-bold text-blue-950 cursor-pointer">
               <input id="hasPrescription" type="checkbox" onchange="togglePrescriptionBox()" class="w-4 h-4 accent-blue-700" />
@@ -208,7 +211,6 @@
             + إضافة صنف جديد
           </button>
         </div>
-        <!-- فلاتر الأقسام في المخزون -->
         <div id="invDeptFilters" class="flex flex-wrap gap-1.5 text-xs font-bold"></div>
       </div>
 
@@ -278,6 +280,18 @@
     </section>
 
   </main>
+
+  <!-- شريط متحرك سفلي: مع تحيات الإدارة وقسم التقنية م. محمد عبده -->
+  <footer class="bg-blue-900 text-blue-50 border-t border-blue-700/60 no-print mt-4">
+    <div class="marquee-wrapper py-2.5">
+      <div class="marquee-track footer-track font-bold text-sm whitespace-nowrap px-6">
+        <span class="footer-credit-text">مع تحيات الإدارة وقسم التقنية — م. محمد عبده</span>
+      </div>
+      <div class="marquee-track footer-track font-bold text-sm whitespace-nowrap px-6" aria-hidden="true">
+        <span class="footer-credit-text">مع تحيات الإدارة وقسم التقنية — م. محمد عبده</span>
+      </div>
+    </div>
+  </footer>
 
   <!-- نافذة إضافة/تعديل صنف -->
   <div id="medicineModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50 no-print">
@@ -422,6 +436,7 @@
       ar: {
         brand: 'صيدلية الإياد',
         subtitle: 'نظام إدارة المخزون والمبيعات ونقطة البيع',
+        footerCredit: 'مع تحيات الإدارة وقسم التقنية — م. محمد عبده',
         navDashboard: 'لوحة التحكم',
         navPos: 'نقطة البيع (POS)',
         navInventory: 'إدارة الأصناف والمخزون',
@@ -461,11 +476,13 @@
         confirmReturn: 'تأكيد الاسترجاع',
         cancel: 'إلغاء',
         currency: 'ر.س',
-        locale: 'ar-SA'
+        locale: 'ar-SA',
+        hijriLocale: 'ar-SA-u-ca-islamic-umalqura'
       },
       en: {
         brand: 'Al-Eyad Pharmacy',
         subtitle: 'Inventory, Sales & POS Management System',
+        footerCredit: 'With regards from Management & Tech Dept. — Eng. Mohamed Abdo',
         navDashboard: 'Dashboard',
         navPos: 'Point of Sale (POS)',
         navInventory: 'Items & Inventory',
@@ -505,13 +522,12 @@
         confirmReturn: 'Confirm Return',
         cancel: 'Cancel',
         currency: 'SAR',
-        locale: 'en-US'
+        locale: 'en-US',
+        hijriLocale: 'en-US-u-ca-islamic-umalqura'
       }
     };
 
-    // 30 صنفاً متنوعاً: أدوية (مسكنات، مضادات، فيتامينات، أمراض مزمنة، هضمي، تنفسي) + تجميل + حليب أطفال + حفاضات
     const sampleMedicines = [
-      // الأدوية (18 صنفاً)
       { id: crypto.randomUUID(), department: 'medicines', name_ar: 'بنادول إكسترا 500 ملغ', name_en: 'Panadol Extra 500mg', barcode: '6281001001', category: 'analgesics', cost_price: 8, sale_price: 12.5, quantity: 45, min_stock: 10, expiry_date: '2027-08-15' },
       { id: crypto.randomUUID(), department: 'medicines', name_ar: 'بروفين 400 ملغ أقراص', name_en: 'Brufen 400mg Tablets', barcode: '6281001002', category: 'analgesics', cost_price: 10, sale_price: 16, quantity: 32, min_stock: 10, expiry_date: '2027-09-20' },
       { id: crypto.randomUUID(), department: 'medicines', name_ar: 'فولتارين 50 ملغ أقراص', name_en: 'Voltaren 50mg Tablets', barcode: '6281001003', category: 'analgesics', cost_price: 14, sale_price: 21, quantity: 25, min_stock: 8, expiry_date: '2027-05-11' },
@@ -530,21 +546,15 @@
       { id: crypto.randomUUID(), department: 'medicines', name_ar: 'أوتريفين بخاخ للأنف', name_en: 'Otrivin Nasal Spray 0.1%', barcode: '6281001016', category: 'respiratory', cost_price: 11, sale_price: 17, quantity: 7, min_stock: 10, expiry_date: '2027-04-09' },
       { id: crypto.randomUUID(), department: 'medicines', name_ar: 'جلوكوفاج 500 ملغ (ميتفورمين)', name_en: 'Glucophage 500mg (Metformin)', barcode: '6281001017', category: 'chronic', cost_price: 14, sale_price: 21, quantity: 40, min_stock: 12, expiry_date: '2028-01-20' },
       { id: crypto.randomUUID(), department: 'medicines', name_ar: 'كونكور 5 ملغ للضغط', name_en: 'Concor 5mg (Bisoprolol)', barcode: '6281001018', category: 'chronic', cost_price: 28, sale_price: 39, quantity: 26, min_stock: 10, expiry_date: '2027-11-30' },
-
-      // أدوات تجميل وعناية (5 أصناف)
       { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'لاروش بوزيه واقي شمس SPF50', name_en: 'La Roche-Posay Anthelios SPF50', barcode: '6282002001', category: 'skincare', cost_price: 85, sale_price: 118, quantity: 14, min_stock: 5, expiry_date: '2027-09-01' },
       { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'سيرافي غسول مرطب للبشرة', name_en: 'CeraVe Hydrating Cleanser 236ml', barcode: '6282002002', category: 'skincare', cost_price: 52, sale_price: 74, quantity: 20, min_stock: 6, expiry_date: '2028-03-15' },
       { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'بيوديرما ماء ميسيلار مزيل مكياج', name_en: 'Bioderma Sensibio H2O 250ml', barcode: '6282002003', category: 'skincare', cost_price: 58, sale_price: 82, quantity: 17, min_stock: 6, expiry_date: '2027-10-22' },
       { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'فيشي شامبو مقوي للشعر', name_en: 'Vichy Dercos Energizing Shampoo', barcode: '6282002004', category: 'haircare', cost_price: 68, sale_price: 95, quantity: 11, min_stock: 5, expiry_date: '2027-08-19' },
       { id: crypto.randomUUID(), department: 'cosmetics', name_ar: 'يوسيرين كريم ترطيب لليدين', name_en: 'Eucerin Advanced Repair Hand Cream', barcode: '6282002005', category: 'skincare', cost_price: 34, sale_price: 48, quantity: 22, min_stock: 8, expiry_date: '2027-12-12' },
-
-      // حليب أطفال (4 أصناف)
       { id: crypto.randomUUID(), department: 'baby_milk', name_ar: 'حليب نان أوبتي برو 1 (400 جم)', name_en: 'NAN Optipro 1 Infant Formula 400g', barcode: '6283003001', category: 'infant_formula', cost_price: 36, sale_price: 46, quantity: 24, min_stock: 8, expiry_date: '2027-07-14' },
       { id: crypto.randomUUID(), department: 'baby_milk', name_ar: 'حليب سيميلاك جولد 2 (800 جم)', name_en: 'Similac Gold 2 Follow-On Milk 800g', barcode: '6283003002', category: 'infant_formula', cost_price: 72, sale_price: 89, quantity: 16, min_stock: 6, expiry_date: '2027-06-25' },
       { id: crypto.randomUUID(), department: 'baby_milk', name_ar: 'حليب أبتاميل أدفانس 1 (400 جم)', name_en: 'Aptamil Advance 1 Formula 400g', barcode: '6283003003', category: 'infant_formula', cost_price: 39, sale_price: 49, quantity: 5, min_stock: 8, expiry_date: '2027-05-30' },
       { id: crypto.randomUUID(), department: 'baby_milk', name_ar: 'حليب بيبيلاك 3 للنمو (400 جم)', name_en: 'Bebelac 3 Growing Up Milk 400g', barcode: '6283003004', category: 'infant_formula', cost_price: 31, sale_price: 41, quantity: 20, min_stock: 8, expiry_date: '2027-09-18' },
-
-      // حفاضات أطفال (3 أصناف)
       { id: crypto.randomUUID(), department: 'diapers', name_ar: 'حفاضات بامبرز عناية مميزة مقاس 3', name_en: 'Pampers Premium Care Size 3', barcode: '6284004001', category: 'baby_diapers', cost_price: 54, sale_price: 68, quantity: 19, min_stock: 6, expiry_date: '2029-01-01' },
       { id: crypto.randomUUID(), department: 'diapers', name_ar: 'حفاضات بامبرز عناية مميزة مقاس 4', name_en: 'Pampers Premium Care Size 4', barcode: '6284004002', category: 'baby_diapers', cost_price: 56, sale_price: 70, quantity: 21, min_stock: 6, expiry_date: '2029-01-01' },
       { id: crypto.randomUUID(), department: 'diapers', name_ar: 'حفاضات هجيز إكسترا كير مقاس 2', name_en: 'Huggies Extra Care Diapers Size 2', barcode: '6284004003', category: 'baby_diapers', cost_price: 48, sale_price: 62, quantity: 15, min_stock: 6, expiry_date: '2029-01-01' }
@@ -573,13 +583,17 @@
     function updateClock() {
       const now = new Date();
       const loc = i18n[currentLang].locale;
-      const dateStr = now.toLocaleDateString(loc, {
+      const hijriLoc = i18n[currentLang].hijriLocale;
+      const gregStr = now.toLocaleDateString(loc, {
         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+      const hijriStr = now.toLocaleDateString(hijriLoc, {
+        year: 'numeric', month: 'long', day: 'numeric'
       });
       const timeStr = now.toLocaleTimeString(loc, {
         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
       });
-      document.getElementById('liveClock').textContent = `${dateStr}  |  ${timeStr}`;
+      document.getElementById('liveClock').textContent = `${gregStr}  |  ${hijriStr}  |  ${timeStr}`;
     }
 
     function setLanguage(lang) {
@@ -598,6 +612,7 @@
 
       document.getElementById('txtBrand').textContent = t.brand;
       document.getElementById('txtSubtitle').textContent = t.subtitle;
+      document.querySelectorAll('.footer-credit-text').forEach(el => el.textContent = t.footerCredit);
       document.getElementById('navDashboard').textContent = t.navDashboard;
       document.getElementById('navPos').textContent = t.navPos;
       document.getElementById('navInventory').textContent = t.navInventory;
